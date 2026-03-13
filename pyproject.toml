@@ -1,0 +1,29 @@
+[project]
+name = "low_resource_squad"
+version = "0.1.0"
+description = "low_resource_squad using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[tools]==1.9.3",
+    "litellm",
+    "fastapi",
+    "apscheduler",
+    "email-validator",
+    "fastapi-sso"
+]
+
+[project.scripts]
+low_resource_squad = "low_resource_squad.main:run"
+run_crew = "low_resource_squad.main:run"
+train = "low_resource_squad.main:train"
+replay = "low_resource_squad.main:replay"
+test = "low_resource_squad.main:test"
+run_with_trigger = "low_resource_squad.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"
